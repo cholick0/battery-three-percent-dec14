@@ -6,6 +6,12 @@
 // percent of its charge spent filming a sunset its owner will
 // never watch again, leaving three percent for everything else.
 //
+// Revision after the first test: the explanatory "because" frame
+// is gone. The remaining charge now opens the line like a status
+// readout, "forty of me" lets the battery count itself as the
+// thing that was spent, and the contraction keeps the verdict
+// spoken rather than reported. Sixteen words, every one working.
+//
 // The gate takes UTF-8 text of 1 to 200 characters in
 // /output/entry.txt, not only white space, and the task asks for
 // one line of 25 words or fewer in the battery's own voice.
@@ -16,7 +22,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const entry =
-  "I am at three percent because you spent forty percent of me filming a sunset that you will never watch again.";
+  "Three percent left, and you spent forty of me filming a sunset you'll never watch again.";
 
 // Self-check against the gate and the task before writing.
 const characters = [...entry].length;
@@ -35,7 +41,7 @@ if (entry.trim().length === 0) {
 }
 // Guard the verdict's mechanism: the remaining charge, the share
 // spent, the sunset filmed, the rewatch that never happens.
-const beats = ["three percent", "forty percent of me", "sunset", "never watch again"];
+const beats = ["Three percent left", "forty of me", "sunset", "never watch again"];
 let cursor = -1;
 for (const beat of beats) {
   const at = entry.indexOf(beat);
